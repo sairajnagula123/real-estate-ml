@@ -1,0 +1,12 @@
+from joblib import dump, load
+import numpy as np
+
+# Save model
+dump(model, "real_estate_price_model.pkl")
+
+# Load model
+model = load("real_estate_price_model.pkl")
+
+# Example test prediction
+test = np.array([[0.1, 25, 5.0, 0, 0.45, 6.5, 65, 4.0, 4, 300, 15.3, 390, 8.0]])
+print(model.predict(test))
